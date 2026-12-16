@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translating Brazil to Gringos</title>
+<meta name="description" content="Brazil, explained by a Brazilian. Culture, food and real stories.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Fraunces;src:url(Fraunces.ttf);font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(Fraunces-Italic.ttf);font-style:italic;font-weight:100 900}
+@font-face{font-family:"DM Sans";src:url(DMSans.ttf);font-weight:100 1000}
+:root{--azul:#1F3FD1;--xadrez:#1A34B2;--cru:#FBF6EC;--sol:#FFC530;--tinta:#14183A;--broto:#3FBF82}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:var(--azul);color:var(--cru);font-family:"DM Sans",system-ui,sans-serif;
+  display:flex;justify-content:center;padding:0 0 32px;
+  background-image:linear-gradient(45deg,var(--xadrez) 25%,transparent 25%,transparent 75%,var(--xadrez) 75%),
+  linear-gradient(45deg,var(--xadrez) 25%,transparent 25%,transparent 75%,var(--xadrez) 75%);
+  background-size:56px 56px;background-position:0 0,28px 28px}
+main{width:100%;max-width:440px;padding:36px 20px 8px;text-align:center}
+.logo{width:96px;height:96px;border-radius:50%;border:4px solid var(--cru)}
+h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:30px;line-height:1.1;margin:16px 0 8px}
+h1 em{color:var(--sol);font-style:italic}
+.bio{font-size:17px;line-height:1.4;margin:0 auto 6px;max-width:30ch}
+.ondas{display:block;margin:12px auto 24px;width:84px;height:12px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;text-decoration:none;
+  min-height:68px;padding:14px 20px;margin:0 0 14px;border-radius:18px;border:3px solid var(--cru);
+  background:var(--cru);color:var(--tinta);font-weight:700;font-size:18px}
+.btn small{display:block;font-weight:400;font-size:14px;margin-top:2px;opacity:.85}
+.btn .seta{font-family:Fraunces,serif;font-size:26px;flex:none}
+.btn .preco{font-family:Fraunces,serif;font-weight:700;font-size:20px;flex:none;background:var(--tinta);color:var(--sol);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.sep{font-family:Fraunces,serif;font-style:italic;font-size:18px;color:var(--sol);margin:20px 0 12px}
+.btn.sol{background:var(--sol);border-color:var(--sol)}
+.btn.verde{background:var(--broto);border-color:var(--broto)}
+.btn:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
+.btn:active{transform:translateY(2px)}
+footer{font-size:13px;margin-top:22px;opacity:.9}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="Translating Brazil to Gringos logo">
+  <h1>Translating Brazil to <em>Gringos</em></h1>
+  <p class="bio">Brazil, explained by a Brazilian. Culture, food and real stories.</p>
+  <svg class="ondas" viewBox="0 0 84 12" aria-hidden="true"><path d="M2 6c5-8 10 8 15 0s10 8 15 0 10 8 15 0 10 8 15 0 10 8 15 0" fill="none" stroke="#3FBF82" stroke-width="3" stroke-linecap="round"/></svg>
+
+  <!-- LINKS: trocar so aqui. Botoes com data-gum levam utm da rede (?s=tiktok|instagram|youtube). Lista gratis nao existe ainda: sem botao. -->
+  <a class="btn sol" data-gum href="https://translatingbrazil.gumroad.com/l/kmefegd">
+    <span>R&eacute;veillon in Rio mini-guide<small>Where to go, what to wear, how not to panic. Skip the confetti, keep the sparkle.</small></span><span class="preco">US$&nbsp;10</span></a>
+  <a class="btn sol" data-gum href="https://translatingbrazil.gumroad.com/l/ejtox">
+    <span>Pix for Foreigners<small>Pay like a local, no awkward &ldquo;card declined&rdquo; face.</small></span><span class="preco">US$&nbsp;10</span></a>
+  <a class="btn verde" data-gum id="loja" href="https://translatingbrazil.gumroad.com">
+    <span>The full store<small>Every guide, one friendly shelf</small></span><span class="seta">&rarr;</span></a>
+  <p class="sep">Come hang out</p>
+  <a class="btn" href="https://www.youtube.com/@translatingbrazil">
+    <span>YouTube<small>New Shorts every day</small></span><span class="seta">&rarr;</span></a>
+  <a class="btn" href="https://www.tiktok.com/@translatingbrazil">
+    <span>TikTok<small>Brazil in bite-size pieces</small></span><span class="seta">&rarr;</span></a>
+  <a class="btn" href="https://www.instagram.com/translatingbraziltogringos">
+    <span>Instagram<small>Reels and carousels, no filter needed</small></span><span class="seta">&rarr;</span></a>
+  <footer>Search &ldquo;Translating Brazil to Gringos&rdquo;</footer>
+</main>
+<script>
+/* Cada rede abre a pagina com ?s=tiktok, ?s=instagram ou ?s=youtube; os botoes do Gumroad levam utm_source=<rede>&utm_medium=bio&utm_campaign=channel. */
+(function(){var s=(new URLSearchParams(location.search).get("s")||"").toLowerCase();
+if(["tiktok","instagram","youtube"].indexOf(s)<0)s="bio-page";
+document.querySelectorAll("a[data-gum]").forEach(function(a){
+ a.href=a.getAttribute("href").split("?")[0]+"?utm_source="+s+"&utm_medium=bio&utm_campaign=channel";});})();
+</script>
+</body>
+</html>
